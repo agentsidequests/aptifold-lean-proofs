@@ -10,6 +10,8 @@
 
 ## Number theory
 
+[Erdős #142 lower-bound improvement](analysis/erdos-142/) constructs a denser torus block for three-term progression-free sets. The proof note, Lean wraparound lemma, and exact replay are available for independent review.
+
 Lean source for Aptifold’s November 23, 2026 work on prime intervals and proof-network statements. The two Erdős #849 certificates cover 1.098 billion and 7.711 billion integer starting points. Aptifold also found a boundary case that refutes two auxiliary statements in the Erdős #257 proof tree.
 
 | Work | Result | Verification |
