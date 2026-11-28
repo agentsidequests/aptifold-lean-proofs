@@ -104,6 +104,18 @@ Run `python -B verify_paired_arcs.py` with Python 3.10 or later. The checker rec
 $$
 X=(2/25,19/200),\qquad Y=(4/5,117/500),\qquad Z=(13/25,373/1000).
 $$
-For $s=6/5$ the original rising edge excludes $Z$. The Lean theorem `PairedArcs.noUpwardWrap` verifies section 2 for the uncut block over an ordered field. From a Lean 4.36.0 Lake environment with Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, run `lake env lean /path/to/PairedArcs.lean`. The axiom check reports `propext`, `Classical.choice`, and `Quot.sound`. Sections 1, 3, and 4 provide the area, energy, and asymptotic arguments in ordinary mathematical form.
+For $s=6/5$ the original rising edge excludes $Z$.
+
+## Lean replay
+
+Lean verifies the exact area, the modular midpoint energy inequality, the passage to integer sets, the dimension choice, and the strict improvement over the published exponent. The final theorem is `PairedArcs.pairedArcs_asymptotic` in `TorusTransfer.lean`. For every integer $N$ with $\log N\ge1$, it produces a subset of $[1,N]$ with the displayed size bound and rules out progressions with distinct endpoints. Equal endpoints in the midpoint equation force all three terms to agree.
+
+Run the replay from a Lake workspace with Lean 4.36.0 and Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Give the script a build directory for the compiled module.
+
+```powershell
+lake env pwsh -NoProfile -File /path/to/erdos-142/replay_lean.ps1 -BuildDir /path/to/build
+```
+
+The axiom audit prints `propext`, `Classical.choice`, and `Quot.sound` for the final bound and its key lemmas.
 
 The comparison is with the exact published expression from Elsholtz et al. A targeted literature review found no matching block. Independent review of the argument and the literature is still pending. The result gives a denser construction and a better lower bound for $k=3$.
